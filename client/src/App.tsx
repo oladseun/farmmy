@@ -9,6 +9,10 @@ import FlockList from './pages/FlockList';
 import FlockForm from './pages/FlockForm';
 import FlockDetails from './pages/FlockDetails';
 import DailyRecords from './pages/DailyRecords';
+import InventoryList from './pages/InventoryList';
+import InventoryForm from './pages/InventoryForm';
+import CropList from './pages/CropList';
+import CropForm from './pages/CropForm';
 
 function App() {
     return (
@@ -21,25 +25,17 @@ function App() {
                     <Route element={<ProtectedRoute />}>
                         <Route element={<DashboardLayout />}>
                             <Route path="/" element={<Dashboard />} />
-                            <Route path="/crops" element={
-                                <div className="text-center py-20">
-                                    <span className="text-4xl mb-4 block">◈</span>
-                                    <h2 className="text-xl font-bold text-white uppercase tracking-wider mb-2">Crops Module</h2>
-                                    <p className="font-mono text-xs text-gray-500">INITIALIZING...</p>
-                                </div>
-                            } />
+                            <Route path="/crops" element={<CropList />} />
+                            <Route path="/crops/new" element={<CropForm />} />
+                            <Route path="/crops/:id/edit" element={<CropForm />} />
                             <Route path="/livestock" element={<FlockList />} />
                             <Route path="/livestock/new" element={<FlockForm />} />
                             <Route path="/livestock/:id" element={<FlockDetails />} />
                             <Route path="/livestock/:id/edit" element={<FlockForm />} />
                             <Route path="/livestock/:flockId/records" element={<DailyRecords />} />
-                            <Route path="/inventory" element={
-                                <div className="text-center py-20">
-                                    <span className="text-4xl mb-4 block">☰</span>
-                                    <h2 className="text-xl font-bold text-white uppercase tracking-wider mb-2">Inventory Module</h2>
-                                    <p className="font-mono text-xs text-gray-500">INITIALIZING...</p>
-                                </div>
-                            } />
+                            <Route path="/inventory" element={<InventoryList />} />
+                            <Route path="/inventory/new" element={<InventoryForm />} />
+                            <Route path="/inventory/:id/edit" element={<InventoryForm />} />
                             <Route path="/ai-chat" element={
                                 <div className="text-center py-20">
                                     <span className="text-4xl mb-4 block">◎</span>
