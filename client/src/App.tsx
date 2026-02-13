@@ -15,6 +15,7 @@ import CropList from './pages/CropList';
 import CropForm from './pages/CropForm';
 import AIChat from './pages/AIChat';
 import Settings from './pages/Settings';
+import Financials from './pages/Financials';
 
 function App() {
     return (
@@ -39,6 +40,7 @@ function App() {
                             <Route path="/inventory/new" element={<InventoryForm />} />
                             <Route path="/inventory/:id/edit" element={<InventoryForm />} />
                             <Route path="/ai-chat" element={<AIChat />} />
+                            <Route path="/financials" element={<Financials />} />
                             <Route path="/settings" element={<Settings />} />
                         </Route>
                     </Route>
