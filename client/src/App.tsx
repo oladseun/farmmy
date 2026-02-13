@@ -13,6 +13,8 @@ import InventoryList from './pages/InventoryList';
 import InventoryForm from './pages/InventoryForm';
 import CropList from './pages/CropList';
 import CropForm from './pages/CropForm';
+import AIChat from './pages/AIChat';
+import Settings from './pages/Settings';
 
 function App() {
     return (
@@ -36,20 +38,8 @@ function App() {
                             <Route path="/inventory" element={<InventoryList />} />
                             <Route path="/inventory/new" element={<InventoryForm />} />
                             <Route path="/inventory/:id/edit" element={<InventoryForm />} />
-                            <Route path="/ai-chat" element={
-                                <div className="text-center py-20">
-                                    <span className="text-4xl mb-4 block">◎</span>
-                                    <h2 className="text-xl font-bold text-white uppercase tracking-wider mb-2">AI Assistant</h2>
-                                    <p className="font-mono text-xs text-gray-500">INITIALIZING...</p>
-                                </div>
-                            } />
-                            <Route path="/settings" element={
-                                <div className="text-center py-20">
-                                    <span className="text-4xl mb-4 block">⚙️</span>
-                                    <h2 className="text-xl font-bold text-white uppercase tracking-wider mb-2">Settings</h2>
-                                    <p className="font-mono text-xs text-gray-500">INITIALIZING...</p>
-                                </div>
-                            } />
+                            <Route path="/ai-chat" element={<AIChat />} />
+                            <Route path="/settings" element={<Settings />} />
                         </Route>
                     </Route>
 

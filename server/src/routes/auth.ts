@@ -155,4 +155,108 @@ router.get('/me', async (req: Request, res: Response) => {
     }
 });
 
+// Update profile (name, email)
+const updateProfileSchema = z.object({
+    name: z.string().min(2).optional(),
+    email: z.string().email().optional(),
+});
+
+router.put('/profile', async (req: Request, res: Response) => {
+    try {
+        const authHeader = req.headers['authorization'];
+        const token = authHeader && authHeader.split(' ')[1];
+
+        if (!token) {
+            return res.status(401).json({ error: 'Authentication required' });
+        }
+
+        const payload = jwt.verify(token, process.env.JWT_SECRET!) as {
+            userId: string;
+        };
+
+        const validatedData = updateProfileSchema.parse(req.body);
+
+        // If changing email, check it's not taken
+        if (validatedData.email) {
+            const existing = await prisma.user.findUnique({
+                where: { email: validatedData.email },
+            });
+            if (existing && existing.id !== payload.userId) {
+                return res.status(400).json({ error: 'Email already in use' });
+            }
+        }
+
+        const updated = await prisma.user.update({
+            where: { id: payload.userId },
+            data: validatedData,
+            select: {
+                id: true,
+                email: true,
+                name: true,
+                role: true,
+                createdAt: true,
+            },
+        });
+
+        res.json(updated);
+    } catch (error) {
+        if (error instanceof z.ZodError) {
+            return res.status(400).json({ error: error.errors });
+        }
+        console.error('Profile update error:', error);
+        res.status(500).json({ error: 'Failed to update profile' });
+    }
+});
+
+// Change password
+const changePasswordSchema = z.object({
+    currentPassword: z.string(),
+    newPassword: z.string().min(8),
+});
+
+router.put('/password', async (req: Request, res: Response) => {
+    try {
+        const authHeader = req.headers['authorization'];
+        const token = authHeader && authHeader.split(' ')[1];
+
+        if (!token) {
+            return res.status(401).json({ error: 'Authentication required' });
+        }
+
+        const payload = jwt.verify(token, process.env.JWT_SECRET!) as {
+            userId: string;
+        };
+
+        const { currentPassword, newPassword } = changePasswordSchema.parse(req.body);
+
+        const user = await prisma.user.findUnique({
+            where: { id: payload.userId },
+        });
+
+        if (!user) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+
+        const validPassword = await bcrypt.compare(currentPassword, user.password);
+        if (!validPassword) {
+            return res.status(401).json({ error: 'Current password is incorrect' });
+        }
+
+        const hashedPassword = await bcrypt.hash(newPassword, 10);
+        await prisma.user.update({
+            where: { id: payload.userId },
+            data: { password: hashedPassword },
+        });
+
+        res.json({ message: 'Password updated successfully' });
+    } catch (error) {
+        if (error instanceof z.ZodError) {
+            return res.status(400).json({ error: error.errors });
+        }
+        console.error('Password change error:', error);
+        res.status(500).json({ error: 'Failed to change password' });
+    }
+});
+
 export default router;
+
