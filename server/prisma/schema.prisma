@@ -1,0 +1,106 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  USER
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      UserRole @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  crops     Crop[]
+  livestock Livestock[]
+  inventory InventoryItem[]
+  flocks    Flock[]
+}
+
+enum FlockType {
+  BROILER
+  LAYER
+  BREEDER
+}
+
+enum FlockStatus {
+  ACTIVE
+  SOLD
+  ARCHIVED
+}
+
+model Flock {
+  id            String      @id @default(cuid())
+  name          String
+  type          FlockType
+  breed         String?
+  initialCount  Int
+  currentCount  Int
+  ageInWeeks    Int         @default(0)
+  placementDate DateTime
+  status        FlockStatus @default(ACTIVE)
+  imageUrl      String?
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model Crop {
+  id          String   @id @default(cuid())
+  name        String
+  field       String
+  plantedDate DateTime
+  status      String
+  health      Int      @default(100)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Livestock {
+  id           String   @id @default(cuid())
+  type         String
+  count        Int
+  health       String
+  lastCheckup  DateTime
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model InventoryItem {
+  id        String   @id @default(cuid())
+  name      String
+  category  String
+  quantity  Int
+  unit      String
+  status    String
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AIConversation {
+  id        String   @id @default(cuid())
+  userId    String
+  messages  Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
