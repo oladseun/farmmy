@@ -5,6 +5,10 @@ import DashboardLayout from './layouts/DashboardLayout';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
+import FlockList from './pages/FlockList';
+import FlockForm from './pages/FlockForm';
+import FlockDetails from './pages/FlockDetails';
+import DailyRecords from './pages/DailyRecords';
 
 function App() {
     return (
@@ -24,13 +28,11 @@ function App() {
                                     <p className="font-mono text-xs text-gray-500">INITIALIZING...</p>
                                 </div>
                             } />
-                            <Route path="/livestock" element={
-                                <div className="text-center py-20">
-                                    <span className="text-4xl mb-4 block">◉</span>
-                                    <h2 className="text-xl font-bold text-white uppercase tracking-wider mb-2">Livestock Module</h2>
-                                    <p className="font-mono text-xs text-gray-500">INITIALIZING...</p>
-                                </div>
-                            } />
+                            <Route path="/livestock" element={<FlockList />} />
+                            <Route path="/livestock/new" element={<FlockForm />} />
+                            <Route path="/livestock/:id" element={<FlockDetails />} />
+                            <Route path="/livestock/:id/edit" element={<FlockForm />} />
+                            <Route path="/livestock/:flockId/records" element={<DailyRecords />} />
                             <Route path="/inventory" element={
                                 <div className="text-center py-20">
                                     <span className="text-4xl mb-4 block">☰</span>

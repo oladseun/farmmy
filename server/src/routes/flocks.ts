@@ -33,8 +33,14 @@ router.post('/', async (req: Request, res: Response) => {
 
         const flock = await prisma.flock.create({
             data: {
-                ...validatedData,
-                currentCount: validatedData.initialCount, // Initially user has all birds
+                name: validatedData.name,
+                type: validatedData.type,
+                breed: validatedData.breed,
+                initialCount: validatedData.initialCount,
+                currentCount: validatedData.initialCount,
+                ageInWeeks: validatedData.ageInWeeks ?? 0,
+                placementDate: new Date(validatedData.placementDate as string),
+                imageUrl: validatedData.imageUrl,
                 userId,
             },
         });
@@ -45,7 +51,8 @@ router.post('/', async (req: Request, res: Response) => {
             return res.status(400).json({ error: error.errors });
         }
         console.error('Create flock error:', error);
-        res.status(500).json({ error: 'Failed to create flock' });
+        const message = error instanceof Error ? error.message : 'Failed to create flock';
+        res.status(500).json({ error: message });
     }
 });
 

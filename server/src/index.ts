@@ -4,6 +4,7 @@ import helmet from 'helmet'
 import dotenv from 'dotenv'
 import authRouter from './routes/auth.js'
 import flocksRouter from './routes/flocks.js'
+import dailyRecordsRouter from './routes/daily-records.js'
 import cropsRouter from './routes/crops.js'
 import livestockRouter from './routes/livestock.js'
 import inventoryRouter from './routes/inventory.js'
@@ -27,6 +28,7 @@ app.get('/health', (req, res) => {
 // Routes
 app.use('/api/auth', authRouter)
 app.use('/api/flocks', flocksRouter)
+app.use('/api/flocks', dailyRecordsRouter)
 app.use('/api/crops', cropsRouter)
 app.use('/api/livestock', livestockRouter)
 app.use('/api/inventory', inventoryRouter)

@@ -43,20 +43,39 @@ enum FlockStatus {
 }
 
 model Flock {
-  id            String      @id @default(cuid())
+  id            String        @id @default(cuid())
   name          String
   type          FlockType
   breed         String?
   initialCount  Int
   currentCount  Int
-  ageInWeeks    Int         @default(0)
+  ageInWeeks    Int           @default(0)
   placementDate DateTime
-  status        FlockStatus @default(ACTIVE)
+  status        FlockStatus   @default(ACTIVE)
   imageUrl      String?
   userId        String
-  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  createdAt     DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dailyRecords  DailyRecord[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+model DailyRecord {
+  id            String   @id @default(cuid())
+  date          DateTime
+  feedKg        Float    @default(0)
+  waterLiters   Float    @default(0)
+  mortality     Int      @default(0)
+  eggsCollected Int      @default(0)
+  temperatureC  Float?
+  humidityPct   Float?
+  notes         String?
+  flockId       String
+  flock         Flock    @relation(fields: [flockId], references: [id], onDelete: Cascade)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([flockId, date])
 }
 
 model Crop {
