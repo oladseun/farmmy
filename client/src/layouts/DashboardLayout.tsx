@@ -7,6 +7,7 @@ const navigation = [
     { name: 'Livestock', href: '/livestock', icon: '◉' },
     { name: 'Inventory', href: '/inventory', icon: '☰', badge: 12 },
     { name: 'AI Assistant', href: '/ai-chat', icon: '◎' },
+    { name: 'Settings', href: '/settings', icon: '⚙️' },
 ];
 
 const DashboardLayout = () => {
@@ -87,18 +88,29 @@ const DashboardLayout = () => {
                     {/* Right side */}
                     <div className="flex items-center gap-4">
                         {/* Notifications */}
-                        <button className="text-gray-500 hover:text-accent transition-colors relative p-1">
+                        <button
+                            onClick={() => alert('Notifications system offline - connecting to satellite feed...')}
+                            className="text-gray-500 hover:text-accent transition-colors relative p-1"
+                            title="Notifications"
+                        >
                             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
                             </svg>
                             <span className="absolute top-0 right-0 w-2 h-2 bg-alert-red rounded-full"></span>
                         </button>
+
                         {/* Settings */}
-                        <button className="text-gray-500 hover:text-accent transition-colors p-1">
+                        <NavLink
+                            to="/settings"
+                            className={({ isActive }) =>
+                                `text-gray-500 hover:text-accent transition-colors p-1 ${isActive ? 'text-accent' : ''}`
+                            }
+                            title="Settings"
+                        >
                             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1112 8.4a3.6 3.6 0 010 7.2z" />
                             </svg>
-                        </button>
+                        </NavLink>
 
                         {/* Divider */}
                         <div className="w-px h-6 bg-dark-300/50"></div>

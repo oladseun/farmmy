@@ -28,6 +28,7 @@ model User {
   livestock Livestock[]
   inventory InventoryItem[]
   flocks    Flock[]
+  financialRecords FinancialRecord[]
 }
 
 enum FlockType {
@@ -122,4 +123,22 @@ model AIConversation {
   messages  Json
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+model FinancialRecord {
+  id          String          @id @default(cuid())
+  type        TransactionType
+  amount      Float
+  category    String
+  date        DateTime
+  description String?
+  userId      String
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
 }

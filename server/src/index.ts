@@ -9,6 +9,7 @@ import cropsRouter from './routes/crops.js'
 import livestockRouter from './routes/livestock.js'
 import inventoryRouter from './routes/inventory.js'
 import aiRouter from './routes/ai.js'
+import financialRecordsRouter from './routes/financial-records.js'
 
 dotenv.config()
 
@@ -33,6 +34,7 @@ app.use('/api/crops', cropsRouter)
 app.use('/api/livestock', livestockRouter)
 app.use('/api/inventory', inventoryRouter)
 app.use('/api/ai', aiRouter)
+app.use('/api/financials', financialRecordsRouter)
 
 // Error handling
 app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
